@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Page Title</title>
+<style>
+   ul {background-color: yellow;
+    }
+</style>
+</head>
+<body>
+
+<h1>This is a Heading</h1>
+<button id="btnList">Get Data</button>
+<ul id="list"></ul>
+
+</body>
+</html>
+
+<script>
+   const list = document.getElementById('list');
+   document.getElementById('btnList').addEventListener("click", getList);
+    
+   function getList() {
+    //1. 서버에 접속한다
+    //2. JSON의 문자열 =>객체 형태로 변환
+    //3. li를 만들어서 하나씩 추가
+    
+       fetch("https://jsonplaceholder.typicode.com/users")
+        .then(response => response.json())
+        .then(data => {
+           const userList = document.getElementById("list");
+            list.innerHTML = ""; // 기존 목록 초기화
+            data.forEach( user => {
+               const li = document.createElement("li");
+                li.textContent = `${user.name} (${user.username})`;
+                list.appendChild(li);
+            });
+        })
+        .catch(error => console.error("에러 발생:",error));
+        
+       // alert('test');
+    }
+    
+    
+    
+    
+</script>
+
+

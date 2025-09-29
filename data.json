@@ -1,0 +1,51 @@
+{
+  "students": [
+    {
+      "id": "1",
+      "name": "Jerry",
+      "age": 20
+    },
+    {
+      "id": "2",
+      "name": "Tom",
+      "age": 18
+    },
+    {
+      "id": "6ba5",
+      "name": "grace",
+      "age": "20"
+    },
+    {
+      "name": "grazzy",
+      "age": "24",
+      "major": "computer science",
+      "id": "7739"
+    }
+  ],
+  "courses": [
+    {
+      "id": "1",
+      "cname": "Open source studio",
+      "credit": 3
+    },
+    {
+      "id": "2",
+      "cname": "Programming studio",
+      "credit": 2
+    }
+  ],
+  "hobbies": [
+    {
+      "id": "1",
+      "hobby": "reading"
+    },
+    {
+      "id": "2",
+      "hobby": "swimming"
+    },
+    {
+      "id": "3",
+      "hobby": "traveling"
+    }
+  ]
+}

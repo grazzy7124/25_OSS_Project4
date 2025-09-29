@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        input {
+            width: 50px;
+        }
+        #list {
+            background-color: lightgray;
+        }
+    </style>
+</head>
+<body>
+    <form id="contents">
+        <div>
+            <button type="button" id="get" onclick="getData()">학생 데이터 가져오기</button>
+            <button type="button" id="delete" onclick="deleteData()">학생 데이터 삭제</button>
+            <button type="button" id="edit" onclick="editData()">학생 데이터 수정</button>
+        </div>
+        <div>
+            <input type="text" placeholder="id" id="id">
+            <input type="text" placeholder="name" id="name">
+            <input type="text" placeholder="age" id="age">
+            <input type="text" placeholder="major" id="major">
+            <button type="button" id="post" onclick="postData()">학생데이터 추가</button>
+        </div>
+        <ul id="list"></ul>
+    </form>
+</body>
+</html>
+
+<script>
+    function editData() {
+        let id = document.getElementById('id').value;
+        let name = document.getElementById('name').value;
+        let age = document.getElementById('age').value;
+        let major = document.getElementById('major').value;
+
+        const xhr = new XMLHttpRequest();
+        xhr.open('PUT', `http://localhost:3000/students/${id}`);
+        xhr.setRequestHeader("Content-Type", "application/json;charset=UTF-8");
+
+        const data = {name: name, age: age, major: major};
+        xhr.send(JSON.stringify(data));
+        xhr.onload = function() {
+            if (xhr.status === 200) {
+                alert('학생 데이터가 성공적으로 수정되었습니다.');
+                document.getElementById('id').value = '';
+                document.getElementById('name').value = '';
+                document.getElementById('age').value = '';
+                document.getElementById('major').value = '';
+            } else {
+                alert('학생 데이터 수정에 실패했습니다.');
+            }
+        };
+    }
+
+    function deleteData() {
+        let id = document.getElementById('id').value;
+
+        const xhr = new XMLHttpRequest();
+        xhr.open('DELETE', `http://localhost:3000/students/${id}`);
+        xhr.send();
+        xhr.onload = function() {
+            if (xhr.status === 200) {
+                alert('학생 데이터가 성공적으로 삭제되었습니다.');
+                document.getElementById('id').value = '';
+            } else {
+                alert('학생 데이터 삭제에 실패했습니다.');
+            }
+        };
+    }
+
+    function getData() {
+        const list = document.getElementById('list');
+        fetch('http://localhost:3000/students')
+            .then(response => response.json())
+            .then(data => {
+                list.innerHTML = ''; // 기존 목록 초기화
+                data.forEach(student => {
+                    const li = document.createElement('li');
+                    li.textContent = `${student.id} - ${student.name} (${student.age}세), ${student.major} 전공`;
+                    list.appendChild(li);
+                });
+            })
+            .catch(error => console.error('에러 발생:', error));
+    }
+    
+
+    function postData() {
+        let contents = document.getElementById('contents');
+        let name = document.getElementById('name');
+        let age = document.getElementById('age');
+        let major = document.getElementById('major');
+
+        const list = document.getElementById('list');
+        
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', 'http://localhost:3000/students');
+        xhr.setRequestHeader("Content-Type", "application/json;charset=UTF-8");
+
+        const data = {name: name.value, age: age.value, major: major.value};
+        xhr.send(JSON.stringify(data));
+        xhr.onload = function() {
+            if (xhr.status === 201) {
+                alert('학생 데이터가 성공적으로 추가되었습니다.');
+                name.value = '';
+                age.value = '';
+                major.value = '';
+            } else {
+                alert('학생 데이터 추가에 실패했습니다.');
+            }
+        };
+
+    }
+</script>

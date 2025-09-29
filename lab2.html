@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+        
+</body>
+</html>
+
+<script>
+    console.log("현재 페이지 경로: ", locaation.pathname);
+
+    if (!localStorage.getItem('hasVisited')) {
+        alert('환영합니다! 처음 방문해주셨네요 😊');
+        localStorage.setItem('hasVisited', 'true');
+    }
+    else {
+        console.log(localStorage.getItem('hasVisited'));
+    }
+</script>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        body{
+            text-align: center;
+        }
+        p {
+            background-color: yellow;
+            width: 400px;
+            padding: 50px;
+            /* height: 100px; */
+            /* text-align: center; */
+        }
+        #buttons{
+            /* text-align: center; */
+        }
+    </style>
+</head>
+<body>
+    <p id="time">
+        
+    </p>
+    <div id="buttons">
+        <button id="start">시작</button>
+        <button id="stop">중지</button>
+    </div>
+    
+</body>
+</html>
+
+<script>
+    var start = document.getElementById("start");
+    var stop = document.getElementById("stop");
+    var time = document.getElementById("time");
+    var t = 0;
+
+    start.addEventListener('click',()=>{
+        var timer = setInterval(()=>{
+            time.innerText = t.toString();
+            t++;
+        },1000);
+
+    });
+
+    stop.addEventListener('click',()=>{
+        clearInterval(timer);
+        timer = null;
+        t = 0;
+        time = t.toString();
+    });
+
+    
+</script>
